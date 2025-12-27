@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RFQ Management - Merchandiser</title>
+    <title>RFQ Management - Dual Mode</title>
     <style>
         :root {
             --primary: #3a7bd5;
@@ -661,7 +661,7 @@
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
-            min-width: 1600px;
+            min-width: 1400px;
         }
         
         .items-table th {
@@ -756,6 +756,11 @@
         
         .btn-info {
             background: linear-gradient(135deg, var(--info) 0%, #4895ef 100%);
+            color: white;
+        }
+        
+        .btn-customer {
+            background: linear-gradient(135deg, #7209b7 0%, #560bad 100%);
             color: white;
         }
         
@@ -1308,6 +1313,56 @@
         .profit-stat .value.loss {
             color: var(--danger);
         }
+        
+        /* Print Mode Selector */
+        .print-mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .print-mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .print-mode-btn:hover {
+            border-color: var(--primary);
+            background: #f8f9ff;
+        }
+        
+        .print-mode-btn.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        
+        .print-mode-btn i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .print-mode-btn .mode-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .print-mode-btn .mode-desc {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -1317,7 +1372,7 @@
     </button>
     
     <div class="mobile-header" id="mobileHeader">
-        <h2><i class="fas fa-shopping-cart"></i> RFQ Merchandiser</h2>
+        <h2><i class="fas fa-file-quote"></i> RFQ System</h2>
         <div class="date-info" id="mobileDate"></div>
     </div>
     
@@ -1331,10 +1386,10 @@
             
             <div class="logo">
                 <h1>
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>RFQ Merchandiser</span>
+                    <i class="fas fa-file-quote"></i>
+                    <span>RFQ System</span>
                 </h1>
-                <span>Analisis Pembelian & Profit</span>
+                <span>Dual Mode: Internal & Customer</span>
             </div>
             <ul class="nav-menu">
                 <li class="nav-item">
@@ -1347,8 +1402,8 @@
                 <li class="nav-item">
                     <a href="#buat-rfq" class="nav-link" data-page="buat-rfq">
                         <i class="fas fa-plus-circle"></i>
-                        <span class="nav-text">Buat RFQ Pembelian</span>
-                        <div class="tooltip">Buat RFQ Pembelian</div>
+                        <span class="nav-text">Buat RFQ Baru</span>
+                        <div class="tooltip">Buat RFQ Baru</div>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -1373,7 +1428,7 @@
                 <!-- Dashboard Page -->
                 <div class="page active" id="dashboard">
                     <div class="header">
-                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard Merchandiser</h2>
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard RFQ</h2>
                         <div class="date-info">
                             <i class="fas fa-calendar"></i> <span id="currentDate"></span>
                         </div>
@@ -1385,7 +1440,7 @@
                                 <i class="fas fa-file-invoice"></i>
                             </div>
                             <h3 id="totalRFQ">0</h3>
-                            <p>Total RFQ Pembelian</p>
+                            <p>Total RFQ</p>
                         </div>
                         <div class="card pending">
                             <div class="card-icon">
@@ -1413,25 +1468,15 @@
                     <div class="table-container">
                         <div class="table-header">
                             <h3><i class="fas fa-history"></i> RFQ Terbaru</h3>
-                            <div class="filter-controls">
-                                <select id="recentFilter" style="padding: 10px; border-radius: 10px; border: 2px solid #e1e1e1;">
-                                    <option value="all">Semua</option>
-                                    <option value="high-profit">Profit Tinggi</option>
-                                    <option value="low-profit">Profit Rendah</option>
-                                    <option value="high-margin">Margin Tinggi</option>
-                                </select>
-                            </div>
                         </div>
                         <div class="table-responsive">
                             <table class="rfq-table" id="recentRFQs">
                                 <thead>
                                     <tr>
                                         <th>No RFQ</th>
-                                        <th>Supplier</th>
+                                        <th>Customer</th>
                                         <th>Tanggal</th>
-                                        <th>Total Belanja</th>
-                                        <th>Profit</th>
-                                        <th>Margin</th>
+                                        <th>Total</th>
                                         <th>Status</th>
                                         <th>Aksi</th>
                                     </tr>
@@ -1443,11 +1488,10 @@
                     </div>
                 </div>
                 
-                <!-- Buat RFQ Merchandiser Page -->
+                <!-- Buat RFQ Page -->
                 <div class="page" id="buat-rfq">
                     <div class="header">
-                        <h2><i class="fas fa-plus-circle"></i> Buat RFQ Pembelian Baru</h2>
-                        <div class="date-info" id="rfqDateInfo"></div>
+                        <h2><i class="fas fa-plus-circle"></i> Buat Penawaran Harga Baru v2</h2>
                     </div>
                     
                     <div class="form-section">
@@ -1465,7 +1509,7 @@
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="rfqNumber">Nomor RFQ <small>(Format: RFQ-M.YYMMDD.XXX)</small></label>
+                                <label for="rfqNumber">Nomor RFQ <small>(Format: RFQ.YYMMDD.XXX)</small></label>
                                 <div style="display: flex; gap: 10px;">
                                     <input type="text" id="rfqNumber" style="flex: 1;">
                                     <button type="button" class="btn btn-sm btn-success" onclick="generateRFQNumber()">
@@ -1482,7 +1526,7 @@
                                 <select id="rfqStatus">
                                     <option value="draft">Draft</option>
                                     <option value="pending">Pending</option>
-                                    <option value="sent">Terkirim ke Supplier</option>
+                                    <option value="sent">Terkirim</option>
                                     <option value="accepted">Diterima</option>
                                     <option value="rejected">Ditolak</option>
                                 </select>
@@ -1491,46 +1535,43 @@
                     </div>
                     
                     <div class="form-section">
-                        <h3><i class="fas fa-truck"></i> Informasi Supplier</h3>
+                        <h3><i class="fas fa-user-tie"></i> Informasi Customer</h3>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="supplierName">Nama Supplier</label>
-                                <input type="text" id="supplierName" placeholder="Contoh: PT. SUPPLIER ANUGERAH">
+                                <label for="customerName">Nama Customer</label>
+                                <input type="text" id="customerName" placeholder="Contoh: PT. ANUGERAH JAYA">
                             </div>
                             <div class="form-group">
-                                <label for="supplierAddress">Alamat Supplier</label>
-                                <input type="text" id="supplierAddress" placeholder="Contoh: Jl. Industri No. 123">
+                                <label for="customerAddress">Alamat Customer</label>
+                                <input type="text" id="customerAddress" placeholder="Contoh: Jl. Sudirman No. 123">
                             </div>
                             <div class="form-group">
-                                <label for="supplierPhone">Telepon Supplier</label>
-                                <input type="text" id="supplierPhone" placeholder="Contoh: 021-87654321">
+                                <label for="customerPhone">Telepon Customer</label>
+                                <input type="text" id="customerPhone" placeholder="Contoh: 021-12345678">
                             </div>
                             <div class="form-group">
-                                <label for="supplierEmail">Email Supplier</label>
-                                <input type="email" id="supplierEmail" placeholder="Contoh: supplier@email.com">
+                                <label for="customerEmail">Email Customer</label>
+                                <input type="email" id="customerEmail" placeholder="Contoh: customer@email.com">
                             </div>
                         </div>
                     </div>
                     
                     <div class="form-section">
-                        <h3><i class="fas fa-boxes"></i> Daftar Barang Pembelian</h3>
-                        <p style="color: var(--gray); margin-bottom: 15px; font-size: 0.9rem;">
-                            <i class="fas fa-info-circle"></i> Lengkapi kolom Modal untuk analisis profit otomatis
-                        </p>
+                        <h3><i class="fas fa-boxes"></i> Daftar Barang</h3>
                         <div class="items-section">
                             <table class="items-table">
                                 <thead>
                                     <tr>
                                         <th width="3%">NO</th>
-                                        <th width="8%">GAMBAR</th>
-                                        <th width="20%">DESKRIPSI</th>
+                                        <th width="10%">GAMBAR</th>
+                                        <th width="22%">DESKRIPSI</th>
                                         <th width="10%">KETERANGAN</th>
-                                        <th width="5%">QTY</th>
-                                        <th width="5%">UoM</th>
-                                        <th width="8%">HARGA JUAL</th>
+                                        <th width="8%">QTY</th>
+                                        <th width="8%">SATUAN</th>
+                                        <th width="10%">HARGA JUAL</th>
                                         <th width="8%">MODAL</th>
                                         <th width="5%">DISC %</th>
-                                        <th width="8%">HARGA NETT</th>
+                                        <th width="10%">HARGA NETT</th>
                                         <th width="8%">PROFIT</th>
                                         <th width="5%">GM %</th>
                                         <th width="8%">TOTAL</th>
@@ -1556,7 +1597,7 @@
                         
                         <!-- Profit Analysis Summary -->
                         <div class="profit-analysis">
-                            <h4><i class="fas fa-chart-pie"></i> Analisis Profit</h4>
+                            <h4><i class="fas fa-chart-pie"></i> Analisis Profit (Internal)</h4>
                             <div class="profit-stats">
                                 <div class="profit-stat">
                                     <div class="label">Total Quantity</div>
@@ -1587,19 +1628,15 @@
                         <div class="form-row">
                             <div class="form-group" style="max-width: 400px; margin-left: auto;">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                                    <span>Sub Total Jual:</span>
-                                    <span id="subTotalJualDisplay" class="currency">Rp 0</span>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                                    <span>Total Modal:</span>
-                                    <span id="totalModalDisplay" class="currency">Rp 0</span>
+                                    <span>Sub Total:</span>
+                                    <span id="subTotalDisplay" class="currency">Rp 0</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                                     <span>Total Diskon:</span>
                                     <span id="totalDiscountDisplay" class="currency">Rp 0</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; color: var(--profit);">
-                                    <span>Total Profit:</span>
+                                    <span>Total Profit (Internal):</span>
                                     <span id="totalProfitDisplay" class="currency">Rp 0</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
@@ -1619,7 +1656,7 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="notes">Keterangan</label>
-                                <textarea id="notes">Penawaran harga ini untuk analisis pembelian. Harap perhatikan margin profit sebelum melakukan pembelian.</textarea>
+                                <textarea id="notes">Penawaran harga ini berlaku selama 30 hari. Pengiriman barang sesuai kesepakatan.</textarea>
                             </div>
                             <div class="form-row" style="flex: 1; gap: 20px;">
                                 <div class="form-group">
@@ -1637,12 +1674,12 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="entryBy">Analis Pembelian</label>
-                                    <input type="text" id="entryBy" value="MERCHANDISER">
+                                    <label for="entryBy">Entry Oleh</label>
+                                    <input type="text" id="entryBy" value="ADAM">
                                 </div>
                                 <div class="form-group">
-                                    <label for="approvedBy">Disetujui Oleh</label>
-                                    <input type="text" id="approvedBy" value="MANAJER">
+                                    <label for="approvedBy">Menyetujui</label>
+                                    <input type="text" id="approvedBy" value="SOFYAN">
                                 </div>
                             </div>
                         </div>
@@ -1667,14 +1704,14 @@
                 <!-- Daftar RFQ Page -->
                 <div class="page" id="daftar-rfq">
                     <div class="header">
-                        <h2><i class="fas fa-list"></i> Daftar RFQ Pembelian</h2>
+                        <h2><i class="fas fa-list"></i> Daftar Penawaran Harga</h2>
                     </div>
                     
                     <div class="table-container">
                         <div class="table-header">
                             <div class="search-box">
                                 <i class="fas fa-search"></i>
-                                <input type="text" id="searchRFQ" placeholder="Cari berdasarkan No RFQ, Supplier, atau Status...">
+                                <input type="text" id="searchRFQ" placeholder="Cari berdasarkan No RFQ, Customer, atau Status...">
                             </div>
                             <div class="filter-controls">
                                 <select id="statusFilter" style="padding: 10px; border-radius: 10px; border: 2px solid #e1e1e1;">
@@ -1684,12 +1721,6 @@
                                     <option value="sent">Terkirim</option>
                                     <option value="accepted">Diterima</option>
                                     <option value="rejected">Ditolak</option>
-                                </select>
-                                <select id="profitFilter" style="padding: 10px; border-radius: 10px; border: 2px solid #e1e1e1;">
-                                    <option value="">Semua Profit</option>
-                                    <option value="high-profit">Profit Tinggi</option>
-                                    <option value="low-profit">Profit Rendah</option>
-                                    <option value="negative">Margin Negatif</option>
                                 </select>
                                 <button class="btn btn-sm btn-warning" id="resetFiltersBtn">
                                     <i class="fas fa-redo"></i> Reset
@@ -1702,12 +1733,10 @@
                                 <thead>
                                     <tr>
                                         <th>No RFQ</th>
-                                        <th>Supplier</th>
+                                        <th>Customer</th>
                                         <th>Tanggal</th>
                                         <th>Jumlah Item</th>
-                                        <th>Total Belanja</th>
-                                        <th>Profit</th>
-                                        <th>Margin</th>
+                                        <th>Total</th>
                                         <th>Status</th>
                                         <th>Aksi</th>
                                     </tr>
@@ -1792,7 +1821,7 @@
                                 <thead>
                                     <tr>
                                         <th>No RFQ</th>
-                                        <th>Supplier</th>
+                                        <th>Customer</th>
                                         <th>Tanggal</th>
                                         <th>Total Belanja</th>
                                         <th>Profit</th>
@@ -1816,7 +1845,7 @@
                                 <thead>
                                     <tr>
                                         <th>No RFQ</th>
-                                        <th>Supplier</th>
+                                        <th>Customer</th>
                                         <th>Tanggal</th>
                                         <th>Total Belanja</th>
                                         <th>Profit</th>
@@ -1835,22 +1864,40 @@
         </main>
     </div>
     
-    <!-- Print Modal -->
+    <!-- Print Modal dengan DUAL MODE -->
     <div class="modal" id="printModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-print"></i> Preview RFQ Pembelian</h3>
+                <h3><i class="fas fa-print"></i> Preview Penawaran Harga</h3>
                 <button class="close-btn" id="closePrintModalBtn">&times;</button>
             </div>
+            
+            <!-- Mode Selector -->
+            <div class="print-mode-selector" id="printModeSelector">
+                <div class="print-mode-btn active" data-mode="customer">
+                    <i class="fas fa-user-tie"></i>
+                    <div class="mode-name">Untuk Customer</div>
+                    <div class="mode-desc">Tanpa modal & profit</div>
+                </div>
+                <div class="print-mode-btn" data-mode="internal">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="mode-name">Internal/Merchandiser</div>
+                    <div class="mode-desc">Dengan analisis profit</div>
+                </div>
+            </div>
+            
             <div class="print-container" id="printContainer">
                 <!-- Print content will be inserted here -->
             </div>
-            <div class="modal-actions" style="padding: 20px; text-align: right;">
+            <div class="modal-actions" style="padding: 20px; text-align: right; border-top: 1px solid #e1e1e1;">
                 <button class="btn btn-warning" id="closePrintModalBtn2">
                     <i class="fas fa-times"></i> Tutup
                 </button>
-                <button class="btn btn-primary" id="printRFQBtn">
-                    <i class="fas fa-print"></i> Cetak
+                <button class="btn btn-customer" id="printCustomerBtn">
+                    <i class="fas fa-print"></i> Cetak untuk Customer
+                </button>
+                <button class="btn btn-info" id="printInternalBtn">
+                    <i class="fas fa-print"></i> Cetak Internal
                 </button>
             </div>
         </div>
@@ -2025,21 +2072,22 @@
         function updateMobileHeader(pageId) {
             const mobileHeader = document.getElementById('mobileHeader');
             const pageTitles = {
-                'dashboard': 'Dashboard Merchandiser',
-                'buat-rfq': 'Buat RFQ Pembelian',
+                'dashboard': 'Dashboard',
+                'buat-rfq': 'Buat RFQ Baru',
                 'daftar-rfq': 'Daftar RFQ',
                 'analisis': 'Analisis Profit'
             };
             
             if (mobileHeader) {
-                const title = pageTitles[pageId] || 'RFQ Merchandiser';
-                mobileHeader.querySelector('h2').innerHTML = `<i class="fas fa-shopping-cart"></i> ${title}`;
+                const title = pageTitles[pageId] || 'RFQ System';
+                mobileHeader.querySelector('h2').innerHTML = `<i class="fas fa-file-quote"></i> ${title}`;
             }
         }
         
         // ==============================
         // NAVIGATION
         // ==============================
+        
         function setupNavigation() {
             const navLinks = document.querySelectorAll('.nav-link');
             navLinks.forEach(link => {
@@ -2094,21 +2142,29 @@
         let currentEditId = null;
         let rfqCounter = 1;
         let itemCount = 0;
+        let currentPrintMode = 'customer';
+        let currentSortColumn = 'rfqNumber';
+        let currentSortDirection = 'desc';
         
         function initData() {
-            const savedData = localStorage.getItem('rfqDataMerchandiser');
+            const savedData = localStorage.getItem('rfqData');
             if (savedData) {
-                rfqData = JSON.parse(savedData);
-                // Cari nomor RFQ terakhir untuk counter
-                if (rfqData.length > 0) {
-                    const lastRFQ = rfqData[rfqData.length - 1];
-                    if (lastRFQ.rfqNumber) {
-                        const parts = lastRFQ.rfqNumber.split('.');
-                        if (parts.length === 3) {
-                            const lastNum = parseInt(parts[2]) || 0;
-                            rfqCounter = lastNum + 1;
+                try {
+                    rfqData = JSON.parse(savedData);
+                    // Cari nomor RFQ terakhir untuk counter
+                    if (rfqData.length > 0) {
+                        const lastRFQ = rfqData[rfqData.length - 1];
+                        if (lastRFQ.rfqNumber) {
+                            const parts = lastRFQ.rfqNumber.split('.');
+                            if (parts.length === 3) {
+                                const lastNum = parseInt(parts[2]) || 0;
+                                rfqCounter = lastNum + 1;
+                            }
                         }
                     }
+                } catch (e) {
+                    console.error('Error parsing saved data:', e);
+                    rfqData = [];
                 }
             }
             
@@ -2127,6 +2183,9 @@
             updateTotals();
             updateProfitAnalysis();
             updateMobileDate();
+            
+            // Setup print mode selector
+            setupPrintModeSelector();
         }
         
         function updateDashboard() {
@@ -2158,43 +2217,30 @@
         
         function loadRecentRFQs() {
             const tbody = document.querySelector('#recentRFQs tbody');
-            const filter = document.getElementById('recentFilter').value;
             
             if (!tbody) return;
             
             tbody.innerHTML = '';
             
-            let recentRFQs = [...rfqData]
-                .sort((a, b) => new Date(b.date) - new Date(a.date));
-            
-            // Apply filter
-            if (filter === 'high-profit') {
-                recentRFQs = recentRFQs.filter(rfq => rfq.totalProfit > 1000000);
-            } else if (filter === 'low-profit') {
-                recentRFQs = recentRFQs.filter(rfq => rfq.totalProfit > 0 && rfq.totalProfit < 500000);
-            } else if (filter === 'high-margin') {
-                recentRFQs = recentRFQs.filter(rfq => rfq.averageMargin > 20);
-            }
-            
-            recentRFQs = recentRFQs.slice(0, 5);
+            const recentRFQs = [...rfqData]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
             
             recentRFQs.forEach(rfq => {
-                const marginClass = (rfq.averageMargin || 0) >= 20 ? 'profit' : 
-                                  (rfq.averageMargin || 0) >= 10 ? 'margin-cell' : 'currency-cell';
-                
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${rfq.rfqNumber || '-'}</td>
-                    <td>${rfq.supplierName || '-'}</td>
+                    <td>${rfq.customerName || '-'}</td>
                     <td>${formatDate(rfq.date)}</td>
                     <td class="currency-cell">${formatCurrencyDisplay(rfq.grandTotal || 0)}</td>
-                    <td class="profit-cell">${formatCurrencyDisplay(rfq.totalProfit || 0)}</td>
-                    <td class="${marginClass}">${(rfq.averageMargin || 0).toFixed(1)}%</td>
                     <td><span class="status-badge status-${rfq.status}">${getStatusText(rfq.status)}</span></td>
                     <td>
                         <div class="action-buttons">
-                            <button class="btn btn-sm btn-primary" onclick="viewRFQ('${rfq.id}')">
-                                <i class="fas fa-eye"></i>
+                            <button class="btn btn-sm btn-primary" onclick="viewRFQ('${rfq.id}', 'customer')">
+                                <i class="fas fa-user-tie"></i>
+                            </button>
+                            <button class="btn btn-sm btn-info" onclick="viewRFQ('${rfq.id}', 'internal')">
+                                <i class="fas fa-chart-line"></i>
                             </button>
                             <button class="btn btn-sm btn-warning" onclick="editRFQ('${rfq.id}')">
                                 <i class="fas fa-edit"></i>
@@ -2207,7 +2253,7 @@
         }
         
         // ==============================
-        // RFQ FORM FUNCTIONS
+        // RFQ FORM FUNCTIONS - PERBAIKAN
         // ==============================
         
         function generateRFQNumber() {
@@ -2217,12 +2263,17 @@
             const day = now.getDate().toString().padStart(2, '0');
             
             const counter = rfqCounter.toString().padStart(3, '0');
-            const rfqNumber = `RFQ-M.${year}${month}${day}.${counter}`;
-            document.getElementById('rfqNumber').value = rfqNumber;
+            const rfqNumber = `RFQ.${year}${month}${day}.${counter}`;
+            const rfqNumberInput = document.getElementById('rfqNumber');
+            if (rfqNumberInput) {
+                rfqNumberInput.value = rfqNumber;
+            }
         }
         
         function addItemRow(item = null) {
             const tbody = document.getElementById('itemsBody');
+            if (!tbody) return;
+            
             itemCount++;
             
             const row = document.createElement('tr');
@@ -2241,23 +2292,23 @@
                              ${item && item.imageUrl ? 'style="display:block"' : ''}>
                     </div>
                 </td>
-                <td><textarea class="item-description" rows="2" placeholder="Deskripsi barang" onchange="calculateRow(this)">${item ? item.description : ''}</textarea></td>
-                <td><input type="text" class="item-note" value="${item ? item.note : ''}" placeholder="Keterangan" onchange="calculateRow(this)"></td>
-                <td><input type="number" class="item-qty" value="${item ? item.qty : 1}" min="1" step="1" onchange="calculateRow(this)"></td>
+                <td><textarea class="item-description" rows="2" placeholder="Deskripsi barang" oninput="calculateRow(this)">${item ? item.description : ''}</textarea></td>
+                <td><input type="text" class="item-note" value="${item ? item.note : ''}" placeholder="Keterangan" oninput="calculateRow(this)"></td>
+                <td><input type="number" class="item-qty" value="${item ? item.qty : 1}" min="1" step="1" oninput="calculateRow(this)"></td>
                 <td>
                     <select class="item-unit" onchange="calculateRow(this)">
-                        <option value="UNT" ${(item && item.unit === 'UNT') ? 'selected' : ''}>UNT</option>
                         <option value="PCS" ${(item && item.unit === 'PCS') ? 'selected' : ''}>PCS</option>
                         <option value="DUS" ${(item && item.unit === 'DUS') ? 'selected' : ''}>DUS</option>
                         <option value="SET" ${(item && item.unit === 'SET') ? 'selected' : ''}>SET</option>
                         <option value="PAK" ${(item && item.unit === 'PAK') ? 'selected' : ''}>PAK</option>
                         <option value="LSN" ${(item && item.unit === 'LSN') ? 'selected' : ''}>LSN</option>
                         <option value="RIM" ${(item && item.unit === 'RIM') ? 'selected' : ''}>RIM</option>
+                        <option value="UNT" ${(item && item.unit === 'UNT') ? 'selected' : ''}>UNT</option>
                     </select>
                 </td>
-                <td><input type="text" class="item-price" value="${item ? formatCurrencyInput(item.price) : '0'}" onchange="calculateRow(this)" onfocus="this.select()"></td>
-                <td><input type="text" class="item-cost" value="${item ? formatCurrencyInput(item.cost) : '0'}" onchange="calculateRow(this)" onfocus="this.select()"></td>
-                <td><input type="number" class="item-discount" value="${item ? item.discount : 0}" min="0" max="100" step="0.01" onchange="calculateRow(this)"></td>
+                <td><input type="text" class="item-price" value="${item ? formatCurrencyInput(item.price) : '0'}" oninput="calculateRow(this)" onfocus="this.select()"></td>
+                <td><input type="text" class="item-cost" value="${item ? formatCurrencyInput(item.cost) : '0'}" oninput="calculateRow(this)" onfocus="this.select()"></td>
+                <td><input type="number" class="item-discount" value="${item ? item.discount : 0}" min="0" max="100" step="0.01" oninput="calculateRow(this)"></td>
                 <td class="item-nett currency-cell">${item ? formatCurrencyDisplay(item.nett || 0) : '0'}</td>
                 <td class="item-profit profit-cell">${item ? formatCurrencyDisplay(item.profit || 0) : '0'}</td>
                 <td class="item-margin margin-cell">${item ? (item.margin || 0).toFixed(1) + '%' : '0%'}</td>
@@ -2273,8 +2324,10 @@
             
             if (item && item.imageUrl) {
                 const img = row.querySelector('.image-preview');
-                img.classList.add('show');
-                img.style.display = 'block';
+                if (img) {
+                    img.classList.add('show');
+                    img.style.display = 'block';
+                }
             }
             
             calculateRow(row);
@@ -2299,9 +2352,15 @@
         }
         
         function loadImageFromUrl(button) {
+            if (!button) return;
+            
             const row = button.closest('tr');
+            if (!row) return;
+            
             const urlInput = row.querySelector('.item-image-url');
             const imagePreview = row.querySelector('.image-preview');
+            
+            if (!urlInput || !imagePreview) return;
             
             if (urlInput.value.trim() === '') {
                 showNotification('Masukkan URL gambar terlebih dahulu', 'warning');
@@ -2322,8 +2381,13 @@
         }
         
         function updateImagePreview(input) {
+            if (!input) return;
+            
             const row = input.closest('tr');
+            if (!row) return;
+            
             const imagePreview = row.querySelector('.image-preview');
+            if (!imagePreview) return;
             
             if (input.value.trim() !== '') {
                 imagePreview.src = input.value;
@@ -2337,6 +2401,8 @@
         
         function calculateRow(element) {
             const row = element.closest('tr');
+            if (!row) return;
+            
             const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
             const price = parseCurrency(row.querySelector('.item-price').value) || 0;
             const cost = parseCurrency(row.querySelector('.item-cost').value) || 0;
@@ -2358,23 +2424,28 @@
                 const marginContainer = document.createElement('div');
                 marginContainer.className = 'margin-indicator';
                 marginContainer.innerHTML = '<div class="margin-fill" style="width: 0%"></div>';
-                row.querySelector('.item-margin').parentNode.appendChild(marginContainer);
+                const marginCell = row.querySelector('.item-margin').parentNode;
+                if (marginCell) {
+                    marginCell.appendChild(marginContainer);
+                }
                 marginFill = row.querySelector('.margin-fill');
             }
             
-            // Set width based on margin (cap at 100%)
-            const marginWidth = Math.min(Math.abs(margin), 100);
-            marginFill.style.width = marginWidth + '%';
-            
-            // Set color based on margin
-            if (margin >= 20) {
-                marginFill.style.background = 'linear-gradient(90deg, #43e97b 0%, #38f9d7 100%)';
-            } else if (margin >= 10) {
-                marginFill.style.background = 'linear-gradient(90deg, #f8961e 0%, #f9c74f 100%)';
-            } else if (margin >= 0) {
-                marginFill.style.background = 'linear-gradient(90deg, #f72585 0%, #b5179e 100%)';
-            } else {
-                marginFill.style.background = 'linear-gradient(90deg, #ff4757 0%, #ff6b81 100%)';
+            if (marginFill) {
+                // Set width based on margin (cap at 100%)
+                const marginWidth = Math.min(Math.abs(margin), 100);
+                marginFill.style.width = marginWidth + '%';
+                
+                // Set color based on margin
+                if (margin >= 20) {
+                    marginFill.style.background = 'linear-gradient(90deg, #43e97b 0%, #38f9d7 100%)';
+                } else if (margin >= 10) {
+                    marginFill.style.background = 'linear-gradient(90deg, #f8961e 0%, #f9c74f 100%)';
+                } else if (margin >= 0) {
+                    marginFill.style.background = 'linear-gradient(90deg, #f72585 0%, #b5179e 100%)';
+                } else {
+                    marginFill.style.background = 'linear-gradient(90deg, #ff4757 0%, #ff6b81 100%)';
+                }
             }
             
             updateTotals();
@@ -2382,7 +2453,7 @@
         }
         
         function updateTotals() {
-            let subTotalJual = 0;
+            let subTotal = 0;
             let totalModal = 0;
             let totalDiscount = 0;
             let totalProfit = 0;
@@ -2399,21 +2470,27 @@
                 const discountAmount = originalTotal * (discount / 100);
                 const profit = parseCurrency(row.querySelector('.item-profit').textContent) || 0;
                 
-                subTotalJual += total;
+                subTotal += total;
                 totalModal += (cost * qty);
                 totalDiscount += discountAmount;
                 totalProfit += profit;
             });
             
-            const ppn = subTotalJual * 0.11;
-            const grandTotal = subTotalJual + ppn;
+            const ppn = subTotal * 0.11;
+            const grandTotal = subTotal + ppn;
             
-            document.getElementById('subTotalJualDisplay').textContent = formatCurrencyDisplay(subTotalJual);
-            document.getElementById('totalModalDisplay').textContent = formatCurrencyDisplay(totalModal);
-            document.getElementById('totalDiscountDisplay').textContent = formatCurrencyDisplay(totalDiscount);
-            document.getElementById('totalProfitDisplay').textContent = formatCurrencyDisplay(totalProfit);
-            document.getElementById('ppnDisplay').textContent = formatCurrencyDisplay(ppn);
-            document.getElementById('grandTotalDisplay').textContent = formatCurrencyDisplay(grandTotal);
+            // Update display elements
+            const subTotalDisplay = document.getElementById('subTotalDisplay');
+            const totalDiscountDisplay = document.getElementById('totalDiscountDisplay');
+            const totalProfitDisplay = document.getElementById('totalProfitDisplay');
+            const ppnDisplay = document.getElementById('ppnDisplay');
+            const grandTotalDisplay = document.getElementById('grandTotalDisplay');
+            
+            if (subTotalDisplay) subTotalDisplay.textContent = formatCurrencyDisplay(subTotal);
+            if (totalDiscountDisplay) totalDiscountDisplay.textContent = formatCurrencyDisplay(totalDiscount);
+            if (totalProfitDisplay) totalProfitDisplay.textContent = formatCurrencyDisplay(totalProfit);
+            if (ppnDisplay) ppnDisplay.textContent = formatCurrencyDisplay(ppn);
+            if (grandTotalDisplay) grandTotalDisplay.textContent = formatCurrencyDisplay(grandTotal);
         }
         
         function updateProfitAnalysis() {
@@ -2446,15 +2523,26 @@
             
             const averageMargin = itemsWithCost > 0 ? (totalMargin / itemsWithCost) : 0;
             
-            document.getElementById('totalQuantity').textContent = totalQuantity;
-            document.getElementById('totalModal').textContent = formatCurrencyDisplay(totalModal);
-            document.getElementById('totalJual').textContent = formatCurrencyDisplay(totalJual);
-            document.getElementById('totalProfitAnalysis').textContent = formatCurrencyDisplay(totalProfit);
-            document.getElementById('averageMargin').textContent = averageMargin.toFixed(1) + '%';
+            // Update display elements
+            const totalQuantityEl = document.getElementById('totalQuantity');
+            const totalModalEl = document.getElementById('totalModal');
+            const totalJualEl = document.getElementById('totalJual');
+            const totalProfitAnalysisEl = document.getElementById('totalProfitAnalysis');
+            const averageMarginEl = document.getElementById('averageMargin');
+            
+            if (totalQuantityEl) totalQuantityEl.textContent = totalQuantity;
+            if (totalModalEl) totalModalEl.textContent = formatCurrencyDisplay(totalModal);
+            if (totalJualEl) totalJualEl.textContent = formatCurrencyDisplay(totalJual);
+            if (totalProfitAnalysisEl) totalProfitAnalysisEl.textContent = formatCurrencyDisplay(totalProfit);
+            if (averageMarginEl) averageMarginEl.textContent = averageMargin.toFixed(1) + '%';
         }
         
         function removeItemRow(button) {
+            if (!button) return;
+            
             const row = button.closest('tr');
+            if (!row) return;
+            
             row.remove();
             itemCount--;
             updateItemNumbers();
@@ -2464,23 +2552,29 @@
         
         function clearAllItems() {
             if (confirm('Apakah Anda yakin ingin menghapus semua barang?')) {
-                document.getElementById('itemsBody').innerHTML = '';
-                itemCount = 0;
-                updateTotals();
-                updateProfitAnalysis();
+                const itemsBody = document.getElementById('itemsBody');
+                if (itemsBody) {
+                    itemsBody.innerHTML = '';
+                    itemCount = 0;
+                    updateTotals();
+                    updateProfitAnalysis();
+                }
             }
         }
         
         function updateItemNumbers() {
             const rows = document.querySelectorAll('#itemsBody tr');
             rows.forEach((row, index) => {
-                row.querySelector('td:first-child').textContent = index + 1;
+                const firstTd = row.querySelector('td:first-child');
+                if (firstTd) {
+                    firstTd.textContent = index + 1;
+                }
             });
             itemCount = rows.length;
         }
         
         // ==============================
-        // SAVE & RESET FUNCTIONS
+        // SAVE & RESET FUNCTIONS - PERBAIKAN
         // ==============================
         
         function saveRFQ() {
@@ -2498,17 +2592,17 @@
                 status: document.getElementById('rfqStatus').value,
                 companyName: document.getElementById('companyName').value,
                 companyAddress: document.getElementById('companyAddress').value,
-                supplierName: document.getElementById('supplierName').value,
-                supplierAddress: document.getElementById('supplierAddress').value,
-                supplierPhone: document.getElementById('supplierPhone').value,
-                supplierEmail: document.getElementById('supplierEmail').value,
+                customerName: document.getElementById('customerName').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerEmail: document.getElementById('customerEmail').value,
                 notes: document.getElementById('notes').value,
                 validUntil: document.getElementById('validUntil').value,
                 paymentTerms: document.getElementById('paymentTerms').value,
                 entryBy: document.getElementById('entryBy').value,
                 approvedBy: document.getElementById('approvedBy').value,
                 items: [],
-                subTotalJual: 0,
+                subTotal: 0,
                 totalModal: 0,
                 totalDiscount: 0,
                 totalProfit: 0,
@@ -2544,7 +2638,7 @@
                     total: parseCurrency(row.querySelector('.item-total').textContent) || 0
                 };
                 rfq.items.push(item);
-                rfq.subTotalJual += item.total;
+                rfq.subTotal += item.total;
                 rfq.totalModal += (item.cost * item.qty);
                 rfq.totalDiscount += (item.qty * item.price * item.discount / 100);
                 rfq.totalProfit += item.profit;
@@ -2556,8 +2650,8 @@
             });
             
             rfq.averageMargin = itemsWithCost > 0 ? (totalMargin / itemsWithCost) : 0;
-            rfq.ppn = rfq.subTotalJual * 0.11;
-            rfq.grandTotal = rfq.subTotalJual + rfq.ppn;
+            rfq.ppn = rfq.subTotal * 0.11;
+            rfq.grandTotal = rfq.subTotal + rfq.ppn;
             
             // Add to data array
             if (currentEditId) {
@@ -2571,9 +2665,9 @@
                 rfqCounter++;
             }
             
-            localStorage.setItem('rfqDataMerchandiser', JSON.stringify(rfqData));
+            localStorage.setItem('rfqData', JSON.stringify(rfqData));
             
-            showNotification('RFQ Pembelian berhasil disimpan!', 'success');
+            showNotification('RFQ berhasil disimpan!', 'success');
             
             resetForm();
             
@@ -2591,14 +2685,14 @@
             if (confirm('Apakah Anda yakin ingin mereset form? Semua data yang belum disimpan akan hilang.')) {
                 document.getElementById('companyName').value = 'PT. GRAND MITRA BANGUNAN';
                 document.getElementById('companyAddress').value = 'THAMRIN CENTRE AVENUE NO. 18, JALAN MH THAMRIN KEL. KOSAMBI BARUT, KEC. KOSAMBI TANGERANG - BANTEN, TELP 021-39727272';
-                document.getElementById('supplierName').value = '';
-                document.getElementById('supplierAddress').value = '';
-                document.getElementById('supplierPhone').value = '';
-                document.getElementById('supplierEmail').value = '';
-                document.getElementById('notes').value = 'Penawaran harga ini untuk analisis pembelian. Harap perhatikan margin profit sebelum melakukan pembelian.';
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerAddress').value = '';
+                document.getElementById('customerPhone').value = '';
+                document.getElementById('customerEmail').value = '';
+                document.getElementById('notes').value = 'Penawaran harga ini berlaku selama 30 hari. Pengiriman barang sesuai kesepakatan.';
                 document.getElementById('paymentTerms').value = 'NET 30';
-                document.getElementById('entryBy').value = 'MERCHANDISER';
-                document.getElementById('approvedBy').value = 'MANAJER';
+                document.getElementById('entryBy').value = 'ADAM';
+                document.getElementById('approvedBy').value = 'SOFYAN';
                 
                 const today = new Date().toISOString().split('T')[0];
                 const validUntil = new Date();
@@ -2625,15 +2719,15 @@
         
         function validateForm() {
             const requiredFields = [
-                'supplierName',
-                'supplierAddress',
+                'customerName',
+                'customerAddress',
                 'rfqNumber'
             ];
             
             for (const fieldId of requiredFields) {
                 const field = document.getElementById(fieldId);
-                if (!field.value.trim()) {
-                    field.focus();
+                if (!field || !field.value.trim()) {
+                    if (field) field.focus();
                     return false;
                 }
             }
@@ -2642,7 +2736,7 @@
         }
         
         // ==============================
-        // RFQ LIST FUNCTIONS
+        // RFQ LIST FUNCTIONS - PERBAIKAN
         // ==============================
         
         function loadRFQList() {
@@ -2653,31 +2747,25 @@
             
             const searchTerm = document.getElementById('searchRFQ').value.toLowerCase();
             const statusFilter = document.getElementById('statusFilter').value;
-            const profitFilter = document.getElementById('profitFilter').value;
             
             let filteredData = rfqData.filter(rfq => {
                 const matchesSearch = !searchTerm || 
                     (rfq.rfqNumber && rfq.rfqNumber.toLowerCase().includes(searchTerm)) ||
-                    (rfq.supplierName && rfq.supplierName.toLowerCase().includes(searchTerm)) ||
-                    rfq.status.includes(searchTerm);
+                    (rfq.customerName && rfq.customerName.toLowerCase().includes(searchTerm)) ||
+                    rfq.status.toLowerCase().includes(searchTerm);
                 
                 const matchesStatus = !statusFilter || rfq.status === statusFilter;
                 
-                let matchesProfit = true;
-                if (profitFilter === 'high-profit') {
-                    matchesProfit = rfq.totalProfit > 1000000;
-                } else if (profitFilter === 'low-profit') {
-                    matchesProfit = rfq.totalProfit > 0 && rfq.totalProfit < 500000;
-                } else if (profitFilter === 'negative') {
-                    matchesProfit = rfq.averageMargin < 0;
-                }
-                
-                return matchesSearch && matchesStatus && matchesProfit;
+                return matchesSearch && matchesStatus;
             });
             
+            // Apply sorting
+            filteredData = sortRFQData(filteredData, currentSortColumn, currentSortDirection);
+            
             const totalRows = filteredData.length;
-            pageSize = document.getElementById('pageSize').value === 'all' ? 
-                totalRows : parseInt(document.getElementById('pageSize').value) || 10;
+            const pageSizeSelect = document.getElementById('pageSize');
+            pageSize = pageSizeSelect.value === 'all' ? 
+                totalRows : parseInt(pageSizeSelect.value) || 10;
             
             if (pageSize >= totalRows) {
                 currentPage = 1;
@@ -2685,6 +2773,7 @@
             } else {
                 totalPages = Math.ceil(totalRows / pageSize);
                 currentPage = Math.min(currentPage, totalPages);
+                if (currentPage < 1) currentPage = 1;
             }
             
             let currentData = filteredData;
@@ -2695,23 +2784,21 @@
             }
             
             currentData.forEach(rfq => {
-                const marginClass = (rfq.averageMargin || 0) >= 20 ? 'profit-cell' : 
-                                  (rfq.averageMargin || 0) >= 10 ? 'margin-cell' : 'currency-cell';
-                
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${rfq.rfqNumber || '-'}</td>
-                    <td>${rfq.supplierName || '-'}</td>
+                    <td>${rfq.customerName || '-'}</td>
                     <td>${formatDate(rfq.date)}</td>
                     <td>${rfq.items ? rfq.items.length : 0}</td>
                     <td class="currency-cell">${formatCurrencyDisplay(rfq.grandTotal || 0)}</td>
-                    <td class="profit-cell">${formatCurrencyDisplay(rfq.totalProfit || 0)}</td>
-                    <td class="${marginClass}">${(rfq.averageMargin || 0).toFixed(1)}%</td>
                     <td><span class="status-badge status-${rfq.status}">${getStatusText(rfq.status)}</span></td>
                     <td>
                         <div class="action-buttons">
-                            <button class="btn btn-sm btn-primary" onclick="viewRFQ('${rfq.id}')">
-                                <i class="fas fa-eye"></i>
+                            <button class="btn btn-sm btn-customer" onclick="viewRFQ('${rfq.id}', 'customer')">
+                                <i class="fas fa-user-tie"></i> Customer
+                            </button>
+                            <button class="btn btn-sm btn-info" onclick="viewRFQ('${rfq.id}', 'internal')">
+                                <i class="fas fa-chart-line"></i> Internal
                             </button>
                             <button class="btn btn-sm btn-warning" onclick="editRFQ('${rfq.id}')">
                                 <i class="fas fa-edit"></i>
@@ -2728,6 +2815,51 @@
             updatePaginationControls(totalRows);
         }
         
+        function sortRFQData(data, column, direction) {
+            return [...data].sort((a, b) => {
+                let aValue, bValue;
+                
+                switch(column) {
+                    case 'rfqNumber':
+                        aValue = a.rfqNumber || '';
+                        bValue = b.rfqNumber || '';
+                        break;
+                    case 'customerName':
+                        aValue = a.customerName || '';
+                        bValue = b.customerName || '';
+                        break;
+                    case 'date':
+                        aValue = new Date(a.date);
+                        bValue = new Date(b.date);
+                        break;
+                    case 'grandTotal':
+                        aValue = a.grandTotal || 0;
+                        bValue = b.grandTotal || 0;
+                        break;
+                    default:
+                        aValue = a.rfqNumber || '';
+                        bValue = b.rfqNumber || '';
+                }
+                
+                if (direction === 'asc') {
+                    return aValue > bValue ? 1 : aValue < bValue ? -1 : 0;
+                } else {
+                    return aValue < bValue ? 1 : aValue > bValue ? -1 : 0;
+                }
+            });
+        }
+        
+        function sortTable(column) {
+            if (currentSortColumn === column) {
+                currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortColumn = column;
+                currentSortDirection = 'desc';
+            }
+            
+            loadRFQList();
+        }
+        
         function updatePaginationControls(totalRows) {
             const startRow = pageSize === totalRows ? 1 : (currentPage - 1) * pageSize + 1;
             const endRow = Math.min(currentPage * pageSize, totalRows);
@@ -2737,18 +2869,29 @@
             document.getElementById('totalRows').textContent = totalRows;
             
             const pageNumbers = document.getElementById('pageNumbers');
-            pageNumbers.innerHTML = '';
-            
-            if (totalPages > 1) {
-                for (let i = 1; i <= totalPages; i++) {
-                    const pageBtn = document.createElement('button');
-                    pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
-                    pageBtn.textContent = i;
-                    pageBtn.onclick = () => {
-                        currentPage = i;
-                        loadRFQList();
-                    };
-                    pageNumbers.appendChild(pageBtn);
+            if (pageNumbers) {
+                pageNumbers.innerHTML = '';
+                
+                if (totalPages > 1) {
+                    // Show limited page numbers
+                    const maxPagesToShow = 5;
+                    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+                    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+                    
+                    if (endPage - startPage + 1 < maxPagesToShow) {
+                        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+                    }
+                    
+                    for (let i = startPage; i <= endPage; i++) {
+                        const pageBtn = document.createElement('button');
+                        pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                        pageBtn.textContent = i;
+                        pageBtn.onclick = () => {
+                            currentPage = i;
+                            loadRFQList();
+                        };
+                        pageNumbers.appendChild(pageBtn);
+                    }
                 }
             }
         }
@@ -2764,47 +2907,66 @@
         function resetFilters() {
             document.getElementById('searchRFQ').value = '';
             document.getElementById('statusFilter').value = '';
-            document.getElementById('profitFilter').value = '';
             currentPage = 1;
+            currentSortColumn = 'rfqNumber';
+            currentSortDirection = 'desc';
             loadRFQList();
+            showNotification('Filter telah direset', 'success');
         }
         
         // ==============================
-        // CRUD OPERATIONS
+        // CRUD OPERATIONS - PERBAIKAN
         // ==============================
         
-        function viewRFQ(id) {
+        function viewRFQ(id, mode = 'customer') {
             const rfq = rfqData.find(r => r.id === id);
-            if (!rfq) return;
+            if (!rfq) {
+                showNotification('RFQ tidak ditemukan', 'error');
+                return;
+            }
             
-            showPrintModal(rfq);
+            currentPrintMode = mode;
+            showPrintModal(rfq, mode);
         }
         
         function editRFQ(id) {
             const rfq = rfqData.find(r => r.id === id);
-            if (!rfq) return;
+            if (!rfq) {
+                showNotification('RFQ tidak ditemukan', 'error');
+                return;
+            }
             
-            document.getElementById('rfqNumber').value = rfq.rfqNumber;
-            document.getElementById('rfqDate').value = rfq.date;
-            document.getElementById('rfqStatus').value = rfq.status;
-            document.getElementById('companyName').value = rfq.companyName;
-            document.getElementById('companyAddress').value = rfq.companyAddress;
-            document.getElementById('supplierName').value = rfq.supplierName;
-            document.getElementById('supplierAddress').value = rfq.supplierAddress;
-            document.getElementById('supplierPhone').value = rfq.supplierPhone;
-            document.getElementById('supplierEmail').value = rfq.supplierEmail;
-            document.getElementById('notes').value = rfq.notes;
-            document.getElementById('validUntil').value = rfq.validUntil;
-            document.getElementById('paymentTerms').value = rfq.paymentTerms;
-            document.getElementById('entryBy').value = rfq.entryBy;
-            document.getElementById('approvedBy').value = rfq.approvedBy;
+            // Isi form dengan data RFQ
+            document.getElementById('rfqNumber').value = rfq.rfqNumber || '';
+            document.getElementById('rfqDate').value = rfq.date || '';
+            document.getElementById('rfqStatus').value = rfq.status || 'draft';
+            document.getElementById('companyName').value = rfq.companyName || '';
+            document.getElementById('companyAddress').value = rfq.companyAddress || '';
+            document.getElementById('customerName').value = rfq.customerName || '';
+            document.getElementById('customerAddress').value = rfq.customerAddress || '';
+            document.getElementById('customerPhone').value = rfq.customerPhone || '';
+            document.getElementById('customerEmail').value = rfq.customerEmail || '';
+            document.getElementById('notes').value = rfq.notes || '';
+            document.getElementById('validUntil').value = rfq.validUntil || '';
+            document.getElementById('paymentTerms').value = rfq.paymentTerms || 'NET 30';
+            document.getElementById('entryBy').value = rfq.entryBy || 'ADAM';
+            document.getElementById('approvedBy').value = rfq.approvedBy || 'SOFYAN';
             
-            document.getElementById('itemsBody').innerHTML = '';
-            itemCount = 0;
-            rfq.items.forEach(item => addItemRow(item));
+            // Hapus item yang ada dan tambahkan item dari RFQ
+            const itemsBody = document.getElementById('itemsBody');
+            if (itemsBody) {
+                itemsBody.innerHTML = '';
+                itemCount = 0;
+                if (rfq.items && rfq.items.length > 0) {
+                    rfq.items.forEach(item => addItemRow(item));
+                } else {
+                    addItemRow();
+                }
+            }
             
             currentEditId = id;
             
+            // Pindah ke halaman buat RFQ
             showPage('buat-rfq');
             
             showNotification('RFQ sedang diedit', 'warning');
@@ -2813,11 +2975,584 @@
         function deleteRFQ(id) {
             if (confirm('Apakah Anda yakin ingin menghapus RFQ ini?')) {
                 rfqData = rfqData.filter(r => r.id !== id);
-                localStorage.setItem('rfqDataMerchandiser', JSON.stringify(rfqData));
+                localStorage.setItem('rfqData', JSON.stringify(rfqData));
                 loadRFQList();
                 updateDashboard();
                 showNotification('RFQ berhasil dihapus', 'success');
             }
+        }
+        
+        // ==============================
+        // PRINT MODE SELECTOR - PERBAIKAN
+        // ==============================
+        
+        function setupPrintModeSelector() {
+            const modeButtons = document.querySelectorAll('.print-mode-btn');
+            modeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    modeButtons.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update current print mode
+                    currentPrintMode = this.getAttribute('data-mode');
+                    
+                    // Update print preview
+                    const rfq = getCurrentRFQData();
+                    if (rfq) {
+                        showPrintModal(rfq, currentPrintMode);
+                    }
+                });
+            });
+        }
+        
+        // ==============================
+        // PRINT FUNCTIONS - PERBAIKAN
+        // ==============================
+        
+        function showPrintModal(rfq = null, mode = 'customer') {
+            if (!rfq) {
+                rfq = getCurrentRFQData();
+                if (!rfq) {
+                    showNotification('Tidak ada data RFQ untuk ditampilkan', 'error');
+                    return;
+                }
+            }
+            
+            currentPrintMode = mode;
+            
+            // Update mode selector
+            const modeButtons = document.querySelectorAll('.print-mode-btn');
+            modeButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-mode') === mode) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            const printContainer = document.getElementById('printContainer');
+            if (!printContainer) return;
+            
+            if (mode === 'customer') {
+                printContainer.innerHTML = generateCustomerPrintContent(rfq);
+            } else {
+                printContainer.innerHTML = generateInternalPrintContent(rfq);
+            }
+            
+            // Show modal
+            const modal = document.getElementById('printModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Update button visibility
+            const printCustomerBtn = document.getElementById('printCustomerBtn');
+            const printInternalBtn = document.getElementById('printInternalBtn');
+            
+            if (printCustomerBtn) printCustomerBtn.style.display = 'inline-flex';
+            if (printInternalBtn) printInternalBtn.style.display = 'inline-flex';
+        }
+        
+        function getCurrentRFQData() {
+            // Get data from form if not provided
+            const rfq = {
+                id: currentEditId || Date.now().toString(),
+                rfqNumber: document.getElementById('rfqNumber').value || 'DRAFT',
+                date: document.getElementById('rfqDate').value || new Date().toISOString().split('T')[0],
+                status: document.getElementById('rfqStatus').value || 'draft',
+                companyName: document.getElementById('companyName').value,
+                companyAddress: document.getElementById('companyAddress').value,
+                customerName: document.getElementById('customerName').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerEmail: document.getElementById('customerEmail').value,
+                notes: document.getElementById('notes').value,
+                validUntil: document.getElementById('validUntil').value,
+                paymentTerms: document.getElementById('paymentTerms').value,
+                entryBy: document.getElementById('entryBy').value,
+                approvedBy: document.getElementById('approvedBy').value,
+                items: [],
+                subTotal: 0,
+                totalDiscount: 0,
+                totalModal: 0,
+                totalProfit: 0,
+                ppn: 0,
+                grandTotal: 0
+            };
+            
+            const rows = document.querySelectorAll('#itemsBody tr');
+            if (rows.length === 0) {
+                showNotification('Tidak ada item untuk dicetak', 'warning');
+                return null;
+            }
+            
+            rows.forEach(row => {
+                const item = {
+                    imageUrl: row.querySelector('.item-image-url').value,
+                    description: row.querySelector('.item-description').value,
+                    note: row.querySelector('.item-note').value,
+                    qty: parseFloat(row.querySelector('.item-qty').value) || 0,
+                    unit: row.querySelector('.item-unit').value,
+                    price: parseCurrency(row.querySelector('.item-price').value) || 0,
+                    cost: parseCurrency(row.querySelector('.item-cost').value) || 0,
+                    discount: parseFloat(row.querySelector('.item-discount').value) || 0,
+                    nett: parseCurrency(row.querySelector('.item-nett').textContent) || 0,
+                    profit: parseCurrency(row.querySelector('.item-profit').textContent) || 0,
+                    margin: parseFloat(row.querySelector('.item-margin').textContent) || 0,
+                    total: parseCurrency(row.querySelector('.item-total').textContent) || 0
+                };
+                rfq.items.push(item);
+                rfq.subTotal += item.total;
+                rfq.totalDiscount += (item.qty * item.price * item.discount / 100);
+                rfq.totalModal += (item.cost * item.qty);
+                rfq.totalProfit += item.profit;
+            });
+            
+            rfq.ppn = rfq.subTotal * 0.11;
+            rfq.grandTotal = rfq.subTotal + rfq.ppn;
+            
+            return rfq;
+        }
+        
+        function generateCustomerPrintContent(rfq) {
+            // Format tanggal
+            const dateObj = new Date(rfq.date);
+            const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            const validUntilObj = new Date(rfq.validUntil);
+            const formattedValidUntil = validUntilObj.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            // Generate items table rows
+            let itemsHtml = '';
+            rfq.items.forEach((item, index) => {
+                itemsHtml += `
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${index + 1}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">
+                            ${item.imageUrl ? `<img src="${item.imageUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" onerror="this.style.display='none'">` : '-'}
+                        </td>
+                        <td style="border: 1px solid #000; padding: 6px;">${item.description || '-'}</td>
+                        <td style="border: 1px solid #000; padding: 6px;">${item.note || '-'}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.qty}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.unit}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.price)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.discount}%</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.nett)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.total)}</td>
+                    </tr>
+                `;
+            });
+            
+            return `
+                <div style="max-width: 800px; margin: 0 auto; background: white; color: black; font-family: Arial, sans-serif;">
+                    <!-- Header Perusahaan -->
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h2 style="margin: 0; font-size: 16px; font-weight: bold;">${rfq.companyName}</h2>
+                        <p style="margin: 2px 0; font-size: 12px;">${rfq.companyAddress}</p>
+                    </div>
+                    
+                    <!-- Judul RFQ -->
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h1 style="margin: 0; font-size: 18px; font-weight: bold;">PENAWARAN HARGA</h1>
+                    </div>
+                    
+                    <!-- Info RFQ dan Customer -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 11px;">
+                        <div style="flex: 1;">
+                            <p style="margin: 2px 0;"><strong>Kepada Yth:</strong></p>
+                            <p style="margin: 2px 0;">${rfq.customerName}</p>
+                            <p style="margin: 2px 0;">${rfq.customerAddress}</p>
+                            <p style="margin: 2px 0;">Telp: ${rfq.customerPhone || '-'}</p>
+                            <p style="margin: 2px 0;">Email: ${rfq.customerEmail || '-'}</p>
+                        </div>
+                        <div style="flex: 1; text-align: right;">
+                            <p style="margin: 2px 0;"><strong>No. RFQ:</strong> ${rfq.rfqNumber}</p>
+                            <p style="margin: 2px 0;"><strong>Tanggal:</strong> ${formattedDate}</p>
+                            <p style="margin: 2px 0;"><strong>Berlaku Sampai:</strong> ${formattedValidUntil}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabel Items -->
+                    <table style="width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 11px;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">NO</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">GAMBAR</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">DESKRIPSI</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">KETERANGAN</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">QTY</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">SATUAN</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">HARGA JUAL</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">DISC %</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">HARGA NETT</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${itemsHtml}
+                        </tbody>
+                    </table>
+                    
+                    <!-- Keterangan dan Syarat -->
+                    <div style="margin: 15px 0; font-size: 11px;">
+                        <p style="margin: 5px 0;"><strong>Keterangan :</strong> ${rfq.notes}</p>
+                        <p style="margin: 5px 0;"><strong>Syarat Pembayaran :</strong> ${rfq.paymentTerms}</p>
+                    </div>
+                    
+                    <!-- Tabel Total -->
+                    <table style="width: 300px; border-collapse: collapse; margin-left: auto; margin-top: 20px; font-size: 11px;">
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold; background-color: #f0f0f0;">SUB TOTAL :</td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;">${formatCurrencyPrint(rfq.subTotal)}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold; background-color: #f0f0f0;">DISC :</td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;">${formatCurrencyPrint(rfq.totalDiscount)}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold; background-color: #f0f0f0;">JUMLAH :</td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;">${formatCurrencyPrint(rfq.subTotal)}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold; background-color: #f0f0f0;">PPN (11%) :</td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;">${formatCurrencyPrint(rfq.ppn)}</td>
+                        </tr>
+                        <tr style="background-color: #f0f0f0;">
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold;"><strong>TOTAL :</strong></td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;"><strong>${formatCurrencyPrint(rfq.grandTotal)}</strong></td>
+                        </tr>
+                    </table>
+                    
+                    <!-- Tanda Tangan -->
+                    <div style="display: flex; justify-content: space-between; margin-top: 50px; text-align: center;">
+                        <div style="width: 200px;">
+                            <div style="border-top: 1px solid #000; margin-top: 60px; padding-top: 5px;"></div>
+                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.entryBy} )</p>
+                            <p style="margin: 0; font-size: 11px;">Entry</p>
+                        </div>
+                        <div style="width: 200px;">
+                            <div style="border-top: 1px solid #000; margin-top: 60px; padding-top: 5px;"></div>
+                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.approvedBy} )</p>
+                            <p style="margin: 0; font-size: 11px;">Menyetujui</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="text-align: center; margin-top: 20px; font-size: 11px; font-style: italic;">
+                        <p>Penawaran ini berlaku sampai dengan ${formattedValidUntil}</p>
+                        <p>Terima kasih atas kepercayaan Anda.</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function generateInternalPrintContent(rfq) {
+            // Calculate profit and margin for internal version
+            let totalModal = 0;
+            let totalProfit = 0;
+            let totalMargin = 0;
+            let itemsWithCost = 0;
+            
+            rfq.items.forEach(item => {
+                totalModal += (item.cost || 0) * item.qty;
+                totalProfit += item.profit || 0;
+                if (item.cost > 0) {
+                    totalMargin += item.margin || 0;
+                    itemsWithCost++;
+                }
+            });
+            
+            const averageMargin = itemsWithCost > 0 ? (totalMargin / itemsWithCost) : 0;
+            
+            // Format tanggal
+            const dateObj = new Date(rfq.date);
+            const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            const validUntilObj = new Date(rfq.validUntil);
+            const formattedValidUntil = validUntilObj.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            // Generate items table rows
+            let itemsHtml = '';
+            rfq.items.forEach((item, index) => {
+                itemsHtml += `
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${index + 1}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">
+                            ${item.imageUrl ? `<img src="${item.imageUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" onerror="this.style.display='none'">` : '-'}
+                        </td>
+                        <td style="border: 1px solid #000; padding: 6px;">${item.description || '-'}</td>
+                        <td style="border: 1px solid #000; padding: 6px;">${item.note || '-'}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.qty}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.unit}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.price)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.cost || 0)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.discount}%</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.nett)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.profit || 0)}</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: center;">${(item.margin || 0).toFixed(1)}%</td>
+                        <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrencyPrint(item.total)}</td>
+                    </tr>
+                `;
+            });
+            
+            return `
+                <div style="max-width: 800px; margin: 0 auto; background: white; color: black; font-family: Arial, sans-serif;">
+                    <!-- Header Perusahaan -->
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h2 style="margin: 0; font-size: 16px; font-weight: bold;">${rfq.companyName}</h2>
+                        <p style="margin: 2px 0; font-size: 12px;">${rfq.companyAddress}</p>
+                    </div>
+                    
+                    <!-- Judul RFQ -->
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h1 style="margin: 0; font-size: 18px; font-weight: bold;">ANALISIS PEMBELIAN & PROFIT</h1>
+                    </div>
+                    
+                    <!-- Info RFQ dan Customer -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 11px;">
+                        <div style="flex: 1;">
+                            <p style="margin: 2px 0;"><strong>Customer:</strong></p>
+                            <p style="margin: 2px 0;">${rfq.customerName}</p>
+                            <p style="margin: 2px 0;">${rfq.customerAddress}</p>
+                            <p style="margin: 2px 0;">Telp: ${rfq.customerPhone || '-'}</p>
+                            <p style="margin: 2px 0;">Email: ${rfq.customerEmail || '-'}</p>
+                        </div>
+                        <div style="flex: 1; text-align: right;">
+                            <p style="margin: 2px 0;"><strong>No. RFQ:</strong> ${rfq.rfqNumber}</p>
+                            <p style="margin: 2px 0;"><strong>Tanggal:</strong> ${formattedDate}</p>
+                            <p style="margin: 2px 0;"><strong>Berlaku Sampai:</strong> ${formattedValidUntil}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabel Items -->
+                    <table style="width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 11px;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">NO</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">GAMBAR</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">DESKRIPSI</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">KETERANGAN</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">QTY</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">SATUAN</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">HARGA JUAL</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">MODAL</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">DISC %</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">HARGA NETT</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">PROFIT</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">GM %</th>
+                                <th style="border: 1px solid #000; padding: 6px; text-align: center; background-color: #f0f0f0;">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${itemsHtml}
+                        </tbody>
+                    </table>
+                    
+                    <!-- Analisis Profit -->
+                    <div style="margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <h4 style="margin: 0 0 10px 0; font-size: 12px; color: #333;">ANALISIS PROFIT</h4>
+                        <table style="width: 100%; font-size: 11px;">
+                            <tr>
+                                <td>Total Quantity:</td>
+                                <td style="text-align: right;"><strong>${rfq.items.reduce((sum, item) => sum + item.qty, 0)}</strong></td>
+                                <td width="20%"></td>
+                                <td>Sub Total Jual:</td>
+                                <td style="text-align: right;">${formatCurrencyPrint(rfq.subTotal)}</td>
+                            </tr>
+                            <tr>
+                                <td>Total Modal:</td>
+                                <td style="text-align: right;">${formatCurrencyPrint(totalModal)}</td>
+                                <td></td>
+                                <td>Total Profit:</td>
+                                <td style="text-align: right;"><strong style="color: #43e97b;">${formatCurrencyPrint(totalProfit)}</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Rata-rata Margin:</td>
+                                <td style="text-align: right;"><strong>${averageMargin.toFixed(1)}%</strong></td>
+                                <td></td>
+                                <td>PPN (11%):</td>
+                                <td style="text-align: right;">${formatCurrencyPrint(rfq.ppn)}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Keterangan dan Syarat -->
+                    <div style="margin: 15px 0; font-size: 11px;">
+                        <p style="margin: 5px 0;"><strong>Keterangan :</strong> ${rfq.notes}</p>
+                        <p style="margin: 5px 0;"><strong>Syarat Pembayaran :</strong> ${rfq.paymentTerms}</p>
+                    </div>
+                    
+                    <!-- Tabel Total -->
+                    <table style="width: 300px; border-collapse: collapse; margin-left: auto; margin-top: 10px; font-size: 11px;">
+                        <tr style="background-color: #f0f0f0;">
+                            <td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold;"><strong>GRAND TOTAL :</strong></td>
+                            <td style="border: 1px solid #000; padding: 4px 8px; text-align: right; font-weight: bold; font-family: 'Courier New', monospace;"><strong>${formatCurrencyPrint(rfq.grandTotal)}</strong></td>
+                        </tr>
+                    </table>
+                    
+                    <!-- Tanda Tangan -->
+                    <div style="display: flex; justify-content: space-between; margin-top: 50px; text-align: center;">
+                        <div style="width: 200px;">
+                            <div style="border-top: 1px solid #000; margin-top: 60px; padding-top: 5px;"></div>
+                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.entryBy} )</p>
+                            <p style="margin: 0; font-size: 11px;">Entry</p>
+                        </div>
+                        <div style="width: 200px;">
+                            <div style="border-top: 1px solid #000; margin-top: 60px; padding-top: 5px;"></div>
+                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.approvedBy} )</p>
+                            <p style="margin: 0; font-size: 11px;">Menyetujui</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="text-align: center; margin-top: 20px; font-size: 11px; font-style: italic;">
+                        <p>Analisis ini untuk evaluasi dengan rata-rata margin ${averageMargin.toFixed(1)}%</p>
+                        <p>Disarankan untuk melakukan penawaran jika margin minimal 15%</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function closePrintModal() {
+            const modal = document.getElementById('printModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        function printRFQ(mode = 'customer') {
+            const printContent = document.getElementById('printContainer').innerHTML;
+            
+            if (!printContent) {
+                showNotification('Tidak ada konten untuk dicetak', 'error');
+                return;
+            }
+            
+            // Buat window baru untuk print
+            const printWindow = window.open('', '_blank', 'width=800,height=600');
+            
+            // Tulis konten ke window baru
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Print RFQ - ${mode === 'customer' ? 'Customer' : 'Internal'}</title>
+                    <style>
+                        @media print {
+                            body {
+                                margin: 0;
+                                padding: 20px;
+                                background: white !important;
+                                color: black !important;
+                                font-family: Arial, sans-serif;
+                            }
+                            * {
+                                box-shadow: none !important;
+                                text-shadow: none !important;
+                            }
+                            table, th, td {
+                                border: 1px solid black !important;
+                                background: white !important;
+                                color: black !important;
+                            }
+                            th {
+                                background-color: #f0f0f0 !important;
+                                font-weight: bold;
+                            }
+                            .no-print {
+                                display: none !important;
+                            }
+                        }
+                        
+                        body {
+                            font-family: Arial, sans-serif;
+                            font-size: 12px;
+                            color: black;
+                            background: white;
+                            padding: 20px;
+                            margin: 0;
+                        }
+                        
+                        .print-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin: 10px 0;
+                            font-size: 11px;
+                        }
+                        
+                        .print-table th {
+                            background-color: #f0f0f0;
+                            border: 1px solid #000;
+                            padding: 6px;
+                            text-align: center;
+                            font-weight: bold;
+                        }
+                        
+                        .print-table td {
+                            border: 1px solid #000;
+                            padding: 6px;
+                            text-align: left;
+                        }
+                        
+                        .text-right {
+                            text-align: right;
+                        }
+                        
+                        .text-center {
+                            text-align: center;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${printContent}
+                    <script>
+                        // Setelah konten dimuat, langsung print
+                        window.onload = function() {
+                            window.print();
+                            setTimeout(function() {
+                                window.close();
+                            }, 1000);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            
+            // Tutup modal setelah memulai print
+            closePrintModal();
+            
+            // Beri notifikasi
+            showNotification(`Sedang mencetak untuk ${mode === 'customer' ? 'Customer' : 'Internal'}...`, 'success');
+        }
+        
+        function printCustomerRFQ() {
+            printRFQ('customer');
+        }
+        
+        function printInternalRFQ() {
+            printRFQ('internal');
         }
         
         // ==============================
@@ -2899,14 +3634,14 @@
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${rfq.rfqNumber || '-'}</td>
-                    <td>${rfq.supplierName || '-'}</td>
+                    <td>${rfq.customerName || '-'}</td>
                     <td>${formatDate(rfq.date)}</td>
                     <td class="currency-cell">${formatCurrencyDisplay(rfq.grandTotal || 0)}</td>
                     <td class="profit-cell">${formatCurrencyDisplay(rfq.totalProfit || 0)}</td>
                     <td class="${marginClass}">${(rfq.averageMargin || 0).toFixed(1)}%</td>
                     <td><span class="status-badge status-${rfq.status}">${getStatusText(rfq.status)}</span></td>
                     <td>
-                        <button class="btn btn-sm btn-primary" onclick="viewRFQ('${rfq.id}')">
+                        <button class="btn btn-sm btn-primary" onclick="viewRFQ('${rfq.id}', 'internal')">
                             <i class="fas fa-eye"></i> Detail
                         </button>
                     </td>
@@ -2932,7 +3667,7 @@
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${rfq.rfqNumber || '-'}</td>
-                    <td>${rfq.supplierName || '-'}</td>
+                    <td>${rfq.customerName || '-'}</td>
                     <td>${formatDate(rfq.date)}</td>
                     <td class="currency-cell">${formatCurrencyDisplay(rfq.grandTotal || 0)}</td>
                     <td class="${marginClass}">${formatCurrencyDisplay(rfq.totalProfit || 0)}</td>
@@ -2949,378 +3684,14 @@
         }
         
         // ==============================
-        // PRINT FUNCTIONS
-        // ==============================
-        
-        function showPrintModal(rfq = null) {
-            if (!rfq) {
-                rfq = {
-                    rfqNumber: document.getElementById('rfqNumber').value || 'DRAFT',
-                    date: document.getElementById('rfqDate').value || new Date().toISOString().split('T')[0],
-                    companyName: document.getElementById('companyName').value,
-                    companyAddress: document.getElementById('companyAddress').value,
-                    supplierName: document.getElementById('supplierName').value,
-                    supplierAddress: document.getElementById('supplierAddress').value,
-                    supplierPhone: document.getElementById('supplierPhone').value,
-                    supplierEmail: document.getElementById('supplierEmail').value,
-                    notes: document.getElementById('notes').value,
-                    validUntil: document.getElementById('validUntil').value,
-                    paymentTerms: document.getElementById('paymentTerms').value,
-                    entryBy: document.getElementById('entryBy').value,
-                    approvedBy: document.getElementById('approvedBy').value,
-                    items: [],
-                    subTotalJual: 0,
-                    totalModal: 0,
-                    totalProfit: 0,
-                    averageMargin: 0,
-                    ppn: 0,
-                    grandTotal: 0
-                };
-                
-                const rows = document.querySelectorAll('#itemsBody tr');
-                rows.forEach(row => {
-                    const item = {
-                        imageUrl: row.querySelector('.item-image-url').value,
-                        description: row.querySelector('.item-description').value,
-                        note: row.querySelector('.item-note').value,
-                        qty: parseFloat(row.querySelector('.item-qty').value) || 0,
-                        unit: row.querySelector('.item-unit').value,
-                        price: parseCurrency(row.querySelector('.item-price').value) || 0,
-                        cost: parseCurrency(row.querySelector('.item-cost').value) || 0,
-                        discount: parseFloat(row.querySelector('.item-discount').value) || 0,
-                        nett: parseCurrency(row.querySelector('.item-nett').textContent) || 0,
-                        profit: parseCurrency(row.querySelector('.item-profit').textContent) || 0,
-                        margin: parseFloat(row.querySelector('.item-margin').textContent) || 0,
-                        total: parseCurrency(row.querySelector('.item-total').textContent) || 0
-                    };
-                    rfq.items.push(item);
-                    rfq.subTotalJual += item.total;
-                    rfq.totalModal += (item.cost * item.qty);
-                    rfq.totalProfit += item.profit;
-                });
-                
-                if (rfq.items.length > 0) {
-                    rfq.averageMargin = rfq.items.reduce((sum, item) => sum + item.margin, 0) / rfq.items.length;
-                }
-                rfq.ppn = rfq.subTotalJual * 0.11;
-                rfq.grandTotal = rfq.subTotalJual + rfq.ppn;
-            }
-            
-            const printContainer = document.getElementById('printContainer');
-            
-            // Format tanggal
-            const dateObj = new Date(rfq.date);
-            const formattedDate = dateObj.toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric'
-            });
-            
-            const validUntilObj = new Date(rfq.validUntil);
-            const formattedValidUntil = validUntilObj.toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric'
-            });
-            
-            // Generate items table rows
-            let itemsHtml = '';
-            rfq.items.forEach((item, index) => {
-                itemsHtml += `
-                    <tr>
-                        <td class="text-center">${index + 1}</td>
-                        <td class="text-center">
-                            ${item.imageUrl ? `<img src="${item.imageUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" onerror="this.style.display='none'">` : '-'}
-                        </td>
-                        <td>${item.description || '-'}</td>
-                        <td>${item.note || '-'}</td>
-                        <td class="text-center">${item.qty}</td>
-                        <td class="text-center">${item.unit}</td>
-                        <td class="text-right">${formatCurrencyPrint(item.price)}</td>
-                        <td class="text-right">${formatCurrencyPrint(item.cost)}</td>
-                        <td class="text-center">${item.discount}%</td>
-                        <td class="text-right">${formatCurrencyPrint(item.nett)}</td>
-                        <td class="text-right">${formatCurrencyPrint(item.profit)}</td>
-                        <td class="text-center">${item.margin.toFixed(1)}%</td>
-                        <td class="text-right">${formatCurrencyPrint(item.total)}</td>
-                    </tr>
-                `;
-            });
-            
-            // Generate print content
-            printContainer.innerHTML = `
-                <div style="max-width: 800px; margin: 0 auto; background: white; color: black;" id="printContent">
-                    <!-- Header Perusahaan -->
-                    <div style="text-align: center; margin-bottom: 15px;">
-                        <h2 style="margin: 0; font-size: 16px; font-weight: bold; text-transform: uppercase;">${rfq.companyName}</h2>
-                        <p style="margin: 2px 0; font-size: 12px;">${rfq.companyAddress}</p>
-                    </div>
-                    
-                    <!-- Judul RFQ -->
-                    <div style="text-align: center; margin-bottom: 15px;">
-                        <h1 style="margin: 0; font-size: 18px; font-weight: bold; text-transform: uppercase;">ANALISIS PEMBELIAN & PROFIT</h1>
-                    </div>
-                    
-                    <!-- Info RFQ dan Supplier -->
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 11px;">
-                        <div style="flex: 1;">
-                            <p style="margin: 2px 0;"><strong>Supplier:</strong></p>
-                            <p style="margin: 2px 0;">${rfq.supplierName}</p>
-                            <p style="margin: 2px 0;">${rfq.supplierAddress}</p>
-                            <p style="margin: 2px 0;">Telp: ${rfq.supplierPhone || '-'}</p>
-                            <p style="margin: 2px 0;">Email: ${rfq.supplierEmail || '-'}</p>
-                        </div>
-                        <div style="flex: 1; text-align: right;">
-                            <p style="margin: 2px 0;"><strong>No. RFQ:</strong> ${rfq.rfqNumber}</p>
-                            <p style="margin: 2px 0;"><strong>Tanggal:</strong> ${formattedDate}</p>
-                            <p style="margin: 2px 0;"><strong>Berlaku Sampai:</strong> ${formattedValidUntil}</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Tabel Items -->
-                    <table class="print-table">
-                        <thead>
-                            <tr>
-                                <th width="5%">NO</th>
-                                <th width="8%">GAMBAR</th>
-                                <th width="20%">DESKRIPSI</th>
-                                <th width="10%">KETERANGAN</th>
-                                <th width="5%">QTY</th>
-                                <th width="5%">UoM</th>
-                                <th width="8%">HARGA JUAL</th>
-                                <th width="8%">MODAL</th>
-                                <th width="5%">DISC %</th>
-                                <th width="8%">HARGA NETT</th>
-                                <th width="8%">PROFIT</th>
-                                <th width="5%">GM %</th>
-                                <th width="8%">TOTAL</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${itemsHtml}
-                        </tbody>
-                    </table>
-                    
-                    <!-- Keterangan dan Syarat -->
-                    <div style="margin: 10px 0; font-size: 11px;">
-                        <p style="margin: 5px 0;"><strong>Keterangan :</strong> ${rfq.notes}</p>
-                        <p style="margin: 5px 0;"><strong>Syarat Pembayaran :</strong> ${rfq.paymentTerms}</p>
-                    </div>
-                    
-                    <!-- Analisis Profit -->
-                    <div style="margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
-                        <h4 style="margin: 0 0 10px 0; font-size: 12px; color: #333;">ANALISIS PROFIT</h4>
-                        <table style="width: 100%; font-size: 11px;">
-                            <tr>
-                                <td>Total Quantity:</td>
-                                <td class="text-right"><strong>${rfq.items.reduce((sum, item) => sum + item.qty, 0)}</strong></td>
-                                <td width="20%"></td>
-                                <td>Sub Total Jual:</td>
-                                <td class="text-right">${formatCurrencyPrint(rfq.subTotalJual)}</td>
-                            </tr>
-                            <tr>
-                                <td>Total Modal:</td>
-                                <td class="text-right">${formatCurrencyPrint(rfq.totalModal)}</td>
-                                <td></td>
-                                <td>Total Profit:</td>
-                                <td class="text-right"><strong style="color: #43e97b;">${formatCurrencyPrint(rfq.totalProfit)}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Rata-rata Margin:</td>
-                                <td class="text-right"><strong>${rfq.averageMargin.toFixed(1)}%</strong></td>
-                                <td></td>
-                                <td>PPN (11%):</td>
-                                <td class="text-right">${formatCurrencyPrint(rfq.ppn)}</td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <!-- Tabel Total -->
-                    <table class="total-table">
-                        <tr style="background-color: #f0f0f0;">
-                            <td class="total-label"><strong>GRAND TOTAL :</strong></td>
-                            <td class="total-value"><strong>${formatCurrencyPrint(rfq.grandTotal)}</strong></td>
-                        </tr>
-                    </table>
-                    
-                    <!-- Tanda Tangan -->
-                    <div class="signature-section">
-                        <div class="signature-box">
-                            <div class="signature-line"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.entryBy} )</p>
-                            <p style="margin: 0; font-size: 11px;">Analis Pembelian</p>
-                        </div>
-                        <div class="signature-box">
-                            <div class="signature-line"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: bold;">( ${rfq.approvedBy} )</p>
-                            <p style="margin: 0; font-size: 11px;">Disetujui</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Footer -->
-                    <div style="text-align: center; margin-top: 20px; font-size: 11px; font-style: italic;">
-                        <p>Analisis ini untuk evaluasi pembelian dengan rata-rata margin ${rfq.averageMargin.toFixed(1)}%</p>
-                        <p>Disarankan untuk melakukan pembelian jika margin minimal 15%</p>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('printModal').classList.add('active');
-        }
-        
-        function closePrintModal() {
-            document.getElementById('printModal').classList.remove('active');
-        }
-        
-        function printRFQ() {
-            // Ambil konten dari printContainer
-            const printContent = document.getElementById('printContainer').innerHTML;
-            
-            // Buat window baru untuk print
-            const printWindow = window.open('', '_blank', 'width=800,height=600');
-            
-            // Tulis konten ke window baru
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Print RFQ Pembelian</title>
-                    <style>
-                        @media print {
-                            body {
-                                margin: 0;
-                                padding: 20px;
-                                background: white !important;
-                                color: black !important;
-                                font-family: Arial, sans-serif;
-                            }
-                            * {
-                                box-shadow: none !important;
-                                text-shadow: none !important;
-                            }
-                            table, th, td {
-                                border: 1px solid black !important;
-                                background: white !important;
-                                color: black !important;
-                            }
-                            th {
-                                background-color: #f0f0f0 !important;
-                                font-weight: bold;
-                            }
-                            .no-print {
-                                display: none !important;
-                            }
-                        }
-                        
-                        body {
-                            font-family: Arial, sans-serif;
-                            font-size: 12px;
-                            color: black;
-                            background: white;
-                            padding: 20px;
-                        }
-                        
-                        .print-table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin: 10px 0;
-                            font-size: 11px;
-                        }
-                        
-                        .print-table th {
-                            background-color: #f0f0f0;
-                            border: 1px solid #000;
-                            padding: 6px;
-                            text-align: center;
-                            font-weight: bold;
-                        }
-                        
-                        .print-table td {
-                            border: 1px solid #000;
-                            padding: 6px;
-                            text-align: left;
-                        }
-                        
-                        .print-table .text-right {
-                            text-align: right;
-                        }
-                        
-                        .print-table .text-center {
-                            text-align: center;
-                        }
-                        
-                        .total-table {
-                            width: 300px;
-                            border-collapse: collapse;
-                            margin-left: auto;
-                            margin-top: 10px;
-                            font-size: 11px;
-                        }
-                        
-                        .total-table td {
-                            padding: 4px 8px;
-                            border: 1px solid #000;
-                        }
-                        
-                        .total-table .total-label {
-                            font-weight: bold;
-                            background-color: #f0f0f0;
-                        }
-                        
-                        .total-table .total-value {
-                            text-align: right;
-                            font-weight: bold;
-                            font-family: 'Courier New', monospace;
-                        }
-                        
-                        .signature-section {
-                            display: flex;
-                            justify-content: space-between;
-                            margin-top: 50px;
-                            text-align: center;
-                        }
-                        
-                        .signature-box {
-                            width: 200px;
-                        }
-                        
-                        .signature-line {
-                            border-top: 1px solid #000;
-                            margin-top: 60px;
-                            padding-top: 5px;
-                        }
-                    </style>
-                </head>
-                <body>
-                    ${printContent}
-                    <script>
-                        // Setelah konten dimuat, langsung print
-                        window.onload = function() {
-                            window.print();
-                            setTimeout(function() {
-                                window.close();
-                            }, 500);
-                        };
-                    <\/script>
-                </body>
-                </html>
-            `);
-            
-            printWindow.document.close();
-            
-            // Tutup modal setelah memulai print
-            closePrintModal();
-            
-            // Beri notifikasi
-            showNotification('Membuka jendela print...', 'success');
-        }
-        
-        // ==============================
-        // UTILITY FUNCTIONS
+        // UTILITY FUNCTIONS - PERBAIKAN
         // ==============================
         
         // Format currency untuk input (tanpa Rp)
         function formatCurrencyInput(amount) {
+            if (typeof amount !== 'number') {
+                amount = parseFloat(amount) || 0;
+            }
             return amount.toLocaleString('id-ID', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0
@@ -3334,11 +3705,15 @@
                 .replace(/[^0-9.,]/g, '')
                 .replace(/\./g, '')
                 .replace(',', '.');
-            return parseFloat(cleaned) || 0;
+            const result = parseFloat(cleaned) || 0;
+            return isNaN(result) ? 0 : result;
         }
         
         // Format currency untuk display (dengan Rp dan titik)
         function formatCurrencyDisplay(amount) {
+            if (typeof amount !== 'number') {
+                amount = parseFloat(amount) || 0;
+            }
             return 'Rp ' + amount.toLocaleString('id-ID', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0
@@ -3347,6 +3722,9 @@
         
         // Format currency untuk cetakan (sesuai gambar)
         function formatCurrencyPrint(amount) {
+            if (typeof amount !== 'number') {
+                amount = parseFloat(amount) || 0;
+            }
             return amount.toLocaleString('id-ID', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
@@ -3356,6 +3734,7 @@
         function formatDate(dateString) {
             if (!dateString) return '-';
             const date = new Date(dateString);
+            if (isNaN(date.getTime())) return '-';
             return date.toLocaleDateString('id-ID', {
                 day: 'numeric',
                 month: 'short',
@@ -3376,6 +3755,8 @@
         
         function showNotification(message, type = 'success') {
             const notification = document.getElementById('notification');
+            if (!notification) return;
+            
             notification.textContent = message;
             notification.className = `notification ${type}`;
             notification.classList.add('show');
@@ -3386,52 +3767,130 @@
         }
         
         // ==============================
-        // INITIALIZATION
+        // INITIALIZATION - PERBAIKAN KOMPREHENSIF
         // ==============================
         
         document.addEventListener('DOMContentLoaded', function() {
+            // Setup dasar
             setupSidebarToggle();
             setupMobileMenu();
             setupNavigation();
             initData();
             
-            // Connect all buttons
-            document.getElementById('addItemBtn').addEventListener('click', () => addItemRow());
-            document.getElementById('addSampleItemBtn').addEventListener('click', addSampleItem);
-            document.getElementById('clearItemsBtn').addEventListener('click', clearAllItems);
-            document.getElementById('previewBtn').addEventListener('click', () => showPrintModal());
-            document.getElementById('resetBtn').addEventListener('click', resetForm);
-            document.getElementById('saveBtn').addEventListener('click', saveRFQ);
-            document.getElementById('saveDraftBtn').addEventListener('click', saveDraft);
+            // PERBAIKAN: Connect semua tombol dengan event listener yang benar
+            // Tombol di halaman Buat RFQ
+            const addItemBtn = document.getElementById('addItemBtn');
+            if (addItemBtn) {
+                addItemBtn.addEventListener('click', () => addItemRow());
+            }
+            
+            const addSampleItemBtn = document.getElementById('addSampleItemBtn');
+            if (addSampleItemBtn) {
+                addSampleItemBtn.addEventListener('click', addSampleItem);
+            }
+            
+            const clearItemsBtn = document.getElementById('clearItemsBtn');
+            if (clearItemsBtn) {
+                clearItemsBtn.addEventListener('click', clearAllItems);
+            }
+            
+            const previewBtn = document.getElementById('previewBtn');
+            if (previewBtn) {
+                previewBtn.addEventListener('click', () => showPrintModal(null, 'customer'));
+            }
+            
+            const resetBtn = document.getElementById('resetBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', resetForm);
+            }
+            
+            const saveBtn = document.getElementById('saveBtn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', saveRFQ);
+            }
+            
+            const saveDraftBtn = document.getElementById('saveDraftBtn');
+            if (saveDraftBtn) {
+                saveDraftBtn.addEventListener('click', saveDraft);
+            }
+            
+            // Tombol Auto Generate RFQ Number
+            const autoGenerateBtn = document.querySelector('button[onclick="generateRFQNumber()"]');
+            if (autoGenerateBtn) {
+                autoGenerateBtn.addEventListener('click', generateRFQNumber);
+            }
             
             // RFQ List buttons
-            document.getElementById('searchRFQ').addEventListener('input', loadRFQList);
-            document.getElementById('statusFilter').addEventListener('change', loadRFQList);
-            document.getElementById('profitFilter').addEventListener('change', loadRFQList);
-            document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
-            document.getElementById('pageSize').addEventListener('change', loadRFQList);
-            document.getElementById('prevPageBtn').addEventListener('click', () => changePage(-1));
-            document.getElementById('nextPageBtn').addEventListener('click', () => changePage(1));
+            const searchRFQ = document.getElementById('searchRFQ');
+            if (searchRFQ) {
+                searchRFQ.addEventListener('input', loadRFQList);
+            }
             
-            // Dashboard filter
-            document.getElementById('recentFilter').addEventListener('change', loadRecentRFQs);
+            const statusFilter = document.getElementById('statusFilter');
+            if (statusFilter) {
+                statusFilter.addEventListener('change', loadRFQList);
+            }
+            
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', resetFilters);
+            }
+            
+            const pageSize = document.getElementById('pageSize');
+            if (pageSize) {
+                pageSize.addEventListener('change', loadRFQList);
+            }
+            
+            const prevPageBtn = document.getElementById('prevPageBtn');
+            if (prevPageBtn) {
+                prevPageBtn.addEventListener('click', () => changePage(-1));
+            }
+            
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            if (nextPageBtn) {
+                nextPageBtn.addEventListener('click', () => changePage(1));
+            }
             
             // Analysis page
-            document.getElementById('analysisPeriod').addEventListener('change', loadProfitAnalysis);
+            const analysisPeriod = document.getElementById('analysisPeriod');
+            if (analysisPeriod) {
+                analysisPeriod.addEventListener('change', loadProfitAnalysis);
+            }
             
-            // Print modal buttons
-            document.getElementById('closePrintModalBtn').addEventListener('click', closePrintModal);
-            document.getElementById('closePrintModalBtn2').addEventListener('click', closePrintModal);
-            document.getElementById('printRFQBtn').addEventListener('click', printRFQ);
+            // PERBAIKAN: Event listener untuk tombol print modal
+            const closePrintModalBtn = document.getElementById('closePrintModalBtn');
+            if (closePrintModalBtn) {
+                closePrintModalBtn.addEventListener('click', closePrintModal);
+            }
+            
+            const closePrintModalBtn2 = document.getElementById('closePrintModalBtn2');
+            if (closePrintModalBtn2) {
+                closePrintModalBtn2.addEventListener('click', closePrintModal);
+            }
+            
+            const printCustomerBtn = document.getElementById('printCustomerBtn');
+            if (printCustomerBtn) {
+                printCustomerBtn.addEventListener('click', printCustomerRFQ);
+            }
+            
+            const printInternalBtn = document.getElementById('printInternalBtn');
+            if (printInternalBtn) {
+                printInternalBtn.addEventListener('click', printInternalRFQ);
+            }
             
             // Close modal when clicking outside
-            document.getElementById('printModal').addEventListener('click', function(e) {
-                if (e.target === this) closePrintModal();
-            });
+            const printModal = document.getElementById('printModal');
+            if (printModal) {
+                printModal.addEventListener('click', function(e) {
+                    if (e.target === this) closePrintModal();
+                });
+            }
             
             // Close modal with Escape key
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') closePrintModal();
+                if (e.key === 'Escape' && document.getElementById('printModal')?.classList.contains('active')) {
+                    closePrintModal();
+                }
             });
             
             // Auto calculate ketika input berubah
@@ -3446,6 +3905,33 @@
             
             // Auto generate RFQ number on page load
             generateRFQNumber();
+            
+            // Load initial data
+            updateDashboard();
+            loadRFQList();
+            loadProfitAnalysis();
+            
+            // PERBAIKAN: Tambahkan sorting untuk tabel
+            const rfqTableHeaders = document.querySelectorAll('#rfqListTable th');
+            rfqTableHeaders.forEach((header, index) => {
+                if (index === 0) { // Kolom No RFQ
+                    header.style.cursor = 'pointer';
+                    header.innerHTML = `No RFQ <i class="fas fa-sort-down" style="margin-left: 5px;"></i>`;
+                    header.addEventListener('click', () => sortTable('rfqNumber'));
+                } else if (index === 1) { // Kolom Customer
+                    header.style.cursor = 'pointer';
+                    header.innerHTML = `Customer <i class="fas fa-sort" style="margin-left: 5px;"></i>`;
+                    header.addEventListener('click', () => sortTable('customerName'));
+                } else if (index === 2) { // Kolom Tanggal
+                    header.style.cursor = 'pointer';
+                    header.innerHTML = `Tanggal <i class="fas fa-sort" style="margin-left: 5px;"></i>`;
+                    header.addEventListener('click', () => sortTable('date'));
+                } else if (index === 4) { // Kolom Total
+                    header.style.cursor = 'pointer';
+                    header.innerHTML = `Total <i class="fas fa-sort" style="margin-left: 5px;"></i>`;
+                    header.addEventListener('click', () => sortTable('grandTotal'));
+                }
+            });
         });
     </script>
 </body>
